@@ -1,516 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AVENUES PHARMA</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
-
-    body{
-      font-family:'Poppins',sans-serif;
-      min-height:100vh;
-      overflow-x:hidden;
-      color:#ffffff;
-      background: linear-gradient(-45deg, #07111f, #0b2447, #0d5c63, #123458);
-      background-size: 400% 400%;
-      animation: gradientMove 12s ease infinite;
-      position:relative;
-    }
-
-    @keyframes gradientMove{
-      0%{background-position:0% 50%;}
-      50%{background-position:100% 50%;}
-      100%{background-position:0% 50%;}
-    }
-
-    .bg-blur{
-      position:fixed;
-      inset:0;
-      overflow:hidden;
-      z-index:0;
-    }
-
-    .bg-blur span{
-      position:absolute;
-      display:block;
-      border-radius:50%;
-      filter:blur(10px);
-      opacity:0.28;
-      animation: float 12s infinite ease-in-out;
-    }
-
-    .bg-blur span:nth-child(1){
-      width:220px;
-      height:220px;
-      background:#00e5ff;
-      top:8%;
-      left:6%;
-    }
-
-    .bg-blur span:nth-child(2){
-      width:280px;
-      height:280px;
-      background:#00ff9d;
-      bottom:10%;
-      left:12%;
-      animation-delay:2s;
-    }
-
-    .bg-blur span:nth-child(3){
-      width:250px;
-      height:250px;
-      background:#ffc857;
-      top:18%;
-      right:8%;
-      animation-delay:4s;
-    }
-
-    .bg-blur span:nth-child(4){
-      width:190px;
-      height:190px;
-      background:#ff4d6d;
-      bottom:12%;
-      right:14%;
-      animation-delay:1s;
-    }
-
-    @keyframes float{
-      0%,100%{transform:translateY(0px) translateX(0px);}
-      50%{transform:translateY(-25px) translateX(15px);}
-    }
-
-    .container{
-      position:relative;
-      z-index:2;
-      width:100%;
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:40px 20px 100px;
-    }
-
-    .main-card{
-      width:100%;
-      max-width:1180px;
-      background:rgba(255,255,255,0.10);
-      border:1px solid rgba(255,255,255,0.18);
-      backdrop-filter:blur(16px);
-      -webkit-backdrop-filter:blur(16px);
-      border-radius:28px;
-      box-shadow:0 20px 60px rgba(0,0,0,0.30);
-      overflow:hidden;
-    }
-
-    .top-strip{
-      height:6px;
-      background:linear-gradient(90deg,#00e5ff,#00ffb7,#ffe66d,#ff6b6b);
-    }
-
-    .content{
-      display:grid;
-      grid-template-columns:1.2fr 0.9fr;
-      gap:30px;
-      padding:50px;
-    }
-
-    .left-panel{
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-    }
-
-    .tag{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      width:fit-content;
-      padding:10px 18px;
-      border-radius:999px;
-      background:rgba(255,255,255,0.14);
-      border:1px solid rgba(255,255,255,0.16);
-      color:#dffcff;
-      font-size:14px;
-      font-weight:600;
-      letter-spacing:0.5px;
-      margin-bottom:18px;
-    }
-
-    .tag i{
-      color:#7affd8;
-    }
-
-    .title h1{
-      font-size:44px;
-      line-height:1.12;
-      font-weight:800;
-      letter-spacing:0.5px;
-      margin-bottom:8px;
-      text-transform:uppercase;
-    }
-
-    .entero-unit{
-      display:inline-block;
-      margin-top:4px;
-      margin-bottom:18px;
-      padding:8px 14px;
-      border-radius:12px;
-      background:linear-gradient(90deg, rgba(255,230,109,0.95), rgba(255,193,7,0.95));
-      color:#4a2800;
-      font-weight:700;
-      font-size:15px;
-      box-shadow:0 8px 20px rgba(255,193,7,0.25);
-    }
-
-    .line{
-      width:110px;
-      height:4px;
-      border-radius:10px;
-      background:linear-gradient(90deg,#00e5ff,#00ffb7);
-      margin:4px 0 24px;
-    }
-
-    .desc{
-      color:rgba(255,255,255,0.88);
-      font-size:16px;
-      line-height:1.8;
-      max-width:650px;
-      margin-bottom:28px;
-    }
-
-    .button-group{
-      display:flex;
-      flex-wrap:wrap;
-      gap:16px;
-      align-items:center;
-    }
-
-    .portal-btn{
-      display:inline-flex;
-      align-items:center;
-      gap:12px;
-      text-decoration:none;
-      color:#07111f;
-      background:linear-gradient(135deg,#00ffd5,#7aff8a);
-      padding:16px 26px;
-      border-radius:14px;
-      font-weight:700;
-      font-size:15px;
-      box-shadow:0 15px 35px rgba(0,255,200,0.25);
-      transition:0.35s ease;
-    }
-
-    .portal-btn:hover{
-      transform:translateY(-4px) scale(1.02);
-      box-shadow:0 18px 40px rgba(0,255,200,0.35);
-    }
-
-    .secondary-btn{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      text-decoration:none;
-      color:#ffffff;
-      padding:15px 24px;
-      border-radius:14px;
-      border:1px solid rgba(255,255,255,0.25);
-      background:rgba(255,255,255,0.08);
-      transition:0.35s ease;
-      font-weight:600;
-    }
-
-    .secondary-btn:hover{
-      background:rgba(255,255,255,0.16);
-      transform:translateY(-3px);
-    }
-
-    .right-panel{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-
-    .contact-card{
-      width:100%;
-      background:rgba(255,255,255,0.12);
-      border:1px solid rgba(255,255,255,0.18);
-      border-radius:24px;
-      padding:30px 28px;
-      box-shadow:0 16px 40px rgba(0,0,0,0.22);
-    }
-
-    .contact-card h3{
-      font-size:24px;
-      font-weight:700;
-      margin-bottom:22px;
-      display:flex;
-      align-items:center;
-      gap:12px;
-    }
-
-    .contact-card h3 i{
-      color:#7affd8;
-    }
-
-    .info-box{
-      display:flex;
-      gap:14px;
-      align-items:flex-start;
-      padding:14px 0;
-      border-bottom:1px solid rgba(255,255,255,0.12);
-    }
-
-    .info-box:last-child{
-      border-bottom:none;
-    }
-
-    .info-icon{
-      width:42px;
-      height:42px;
-      min-width:42px;
-      border-radius:12px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:rgba(255,255,255,0.12);
-      color:#7affd8;
-      font-size:16px;
-    }
-
-    .info-content{
-      font-size:14px;
-      line-height:1.8;
-      color:rgba(255,255,255,0.92);
-    }
-
-    .info-content strong{
-      display:block;
-      color:#ffffff;
-      margin-bottom:2px;
-      font-size:15px;
-    }
-
-    .gst-number{
-      display:inline-block;
-      color:#a80000;
-      background:#fff176;
-      padding:4px 10px;
-      border-radius:8px;
-      font-weight:800;
-      letter-spacing:0.5px;
-      margin-top:4px;
-    }
-
-    .tel-number{
-      color:#ffffff;
-      font-weight:700;
-      font-size:15px;
-    }
-
-    .mail-link,
-    .whatsapp-number{
-      text-decoration:none;
-      word-break:break-word;
-    }
-
-    .mail-link{
-      color:#8de9ff;
-      font-weight:600;
-    }
-
-    .whatsapp-number{
-      color:#7dffb3;
-      font-weight:700;
-      font-size:16px;
-      animation:whatsappPulse 1.6s infinite;
-      display:inline-block;
-    }
-
-    @keyframes whatsappPulse{
-      0%{transform:scale(1);}
-      50%{transform:scale(1.08);}
-      100%{transform:scale(1);}
-    }
-
-    .footer{
-      position:fixed;
-      left:0;
-      bottom:0;
-      width:100%;
-      text-align:center;
-      padding:14px 20px;
-      background:rgba(5,10,20,0.72);
-      backdrop-filter:blur(10px);
-      border-top:1px solid rgba(255,255,255,0.10);
-      color:rgba(255,255,255,0.86);
-      font-size:14px;
-      z-index:10;
-    }
-
-    @media(max-width:980px){
-      .content{
-        grid-template-columns:1fr;
-        padding:36px 24px;
-      }
-
-      .title h1{
-        font-size:34px;
-      }
-
-      .desc{
-        font-size:15px;
-      }
-    }
-
-    @media(max-width:640px){
-      .container{
-        padding:20px 14px 90px;
-      }
-
-      .content{
-        padding:24px 18px;
-      }
-
-      .title h1{
-        font-size:28px;
-      }
-
-      .entero-unit{
-        font-size:13px;
-        line-height:1.6;
-      }
-
-      .portal-btn,
-      .secondary-btn{
-        width:100%;
-        justify-content:center;
-      }
-
-      .contact-card{
-        padding:22px 18px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avenues Pharma | Pharmaceutical distribution in Bengaluru</title>
+<meta name="description" content="Avenues Pharma Distributors connects pharmaceutical manufacturers with pharmacies, hospitals and healthcare providers. A subsidiary of Entero Healthcare Solutions Limited.">
+<link rel="canonical" href="https://www.avenuespharma.com/">
+<meta property="og:title" content="Avenues Pharma | Pharmaceutical distribution in Bengaluru">
+<meta property="og:description" content="Avenues Pharma Distributors connects pharmaceutical manufacturers with pharmacies, hospitals and healthcare providers. A subsidiary of Entero Healthcare Solutions Limited.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.avenuespharma.com/">
+<meta property="og:image" content="https://www.avenuespharma.com/assets/logo.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&family=Red+Hat+Text:wght@400..600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-
-  <div class="bg-blur">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Avenues Pharma, home">
+      <img src="assets/logo.png" width="611" height="459" alt="">
+      <span><b>Avenues Pharma</b><small>Distributors Private Limited</small></span>
+    </a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#supply">What we supply</a>
+      <a href="index.html#strengths">Strengths</a>
+      <a href="about.html">About us</a>
+      <a class="btn small" href="contact.html">Contact us</a>
+    </nav>
   </div>
-
-  <div class="container">
-    <div class="main-card">
-      <div class="top-strip"></div>
-
-      <div class="content">
-        <div class="left-panel">
-          <div class="tag">
-            <i class="fa-solid fa-capsules"></i>
-            Trusted Pharma Distribution Network
-          </div>
-
-          <div class="title">
-            <h1>AVENUES PHARMA DISTRIBUTORS PRIVATE LIMITED</h1>
-            <div class="entero-unit">A Unit of Entero Healthcare Solutions Limited</div>
-            <div class="line"></div>
-          </div>
-
-          <p class="desc">
-            Delivering reliable pharmaceutical distribution with speed, trust, and operational excellence.
-            We help healthcare supply chains stay efficient through professional service, strong coordination,
-            and seamless order management.
-          </p>
-
-          <div class="button-group">
-            <a href="https://www.enterodirect.com" target="_blank" class="portal-btn">
-              <i class="fa-solid fa-cart-shopping"></i>
-              <span>ONLINE ORDER PORTAL</span>
-            </a>
-
-            <a href="mailto:info@avenuespharma.com" class="secondary-btn">
-              <i class="fa-solid fa-envelope"></i>
-              <span>Email Us</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="right-panel">
-          <div class="contact-card">
-            <h3><i class="fa-solid fa-address-book"></i> Contact Us</h3>
-
-            <div class="info-box">
-              <div class="info-icon">
-                <i class="fa-solid fa-location-dot"></i>
-              </div>
-              <div class="info-content">
-                <strong>Office Address</strong>
-                2ND FLOOR, NO.261/1/36/2C, GLOBAL VILLAGE, ROAD NEAR, METRO CASH AND CARRY, PATTANAGERE, BENGALURU - 560059
-              </div>
-            </div>
-
-            <div class="info-box">
-              <div class="info-icon">
-                <i class="fa-solid fa-file-invoice"></i>
-              </div>
-              <div class="info-content">
-                <strong>GSTIN</strong>
-                <span class="gst-number">29AASCA0892K1ZZ</span>
-              </div>
-            </div>
-
-            <div class="info-box">
-              <div class="info-icon">
-                <i class="fa-solid fa-phone-volume"></i>
-              </div>
-              <div class="info-content">
-                <strong>Customer Care</strong>
-                <span class="tel-number">+91 7795807028 / +91 8317409729</span>
-              </div>
-            </div>
-
-            <div class="info-box">
-              <div class="info-icon">
-                <i class="fa-solid fa-envelope-circle-check"></i>
-              </div>
-              <div class="info-content">
-                <strong>Email</strong>
-                <a href="mailto:info@avenuespharma.com" class="mail-link">info@avenuespharma.com</a>
-              </div>
-            </div>
-
-            <div class="info-box">
-              <div class="info-icon">
-                <i class="fa-brands fa-whatsapp"></i>
-              </div>
-              <div class="info-content">
-                <strong>WhatsApp</strong>
-                <a href="https://wa.me/9266027945" target="_blank" class="whatsapp-number">+91 92660 27945</a>
-              </div>
-            </div>
-          </div>
-        </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1><span>Connecting Healthcare.</span> <span>Delivering Trust.</span></h1>
+      <p class="lead">We are a Bengaluru-based distributor of pharmaceutical products, surgical supplies and healthcare essentials, linking manufacturers with pharmacies, hospitals and healthcare providers.</p>
+      <div class="actions">
+        <a class="btn" href="contact.html">Contact us</a>
+        <a class="btn ghost" href="#supply">See what we supply</a>
       </div>
+    </div>
+    <svg class="art" viewBox="0 0 700 680" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c86dc"/><stop offset="1" stop-color="#0a4fae"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35cbbf"/><stop offset="1" stop-color="#1aa9a6"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a3f94"/><stop offset=".45" stop-color="#1492c0"/><stop offset="1" stop-color="#35cbbf"/></linearGradient>
+        <clipPath id="c1"><rect x="282" y="-10" width="150" height="690" rx="75"/></clipPath>
+        <clipPath id="c2"><rect x="112" y="150" width="126" height="400" rx="63"/></clipPath>
+        <clipPath id="c3"><rect x="476" y="110" width="126" height="430" rx="63"/></clipPath>
+      </defs>
+      <g transform="rotate(-28 350 340)">
+        <g class="cap up"><g clip-path="url(#c2)"><rect x="112" y="150" width="126" height="400" fill="url(#g2)"/><rect x="112" y="342" width="126" height="208" fill="#d3f1ee"/><rect x="112" y="336" width="126" height="10" fill="#fff"/></g></g>
+        <g class="cap b"><g clip-path="url(#c1)"><rect x="282" y="-10" width="150" height="690" fill="url(#g1)"/><circle cx="330" cy="560" r="190" fill="#0a3f94" opacity=".55"/></g></g>
+        <g class="cap up c"><g clip-path="url(#c3)"><rect x="476" y="110" width="126" height="430" fill="#d9ebf8"/><rect x="476" y="110" width="126" height="190" fill="#0a3f94"/><rect x="476" y="295" width="126" height="10" fill="#fff"/></g></g>
+      </g>
+      <g class="sweep">
+        <path d="M14 560C210 640 520 500 640 300C692 210 676 138 574 146C640 160 640 222 592 292C462 474 200 590 14 560Z" fill="url(#g3)" stroke="#fff" stroke-width="22" stroke-linejoin="round" paint-order="stroke"/>
+      </g>
+    </svg>
+  </div>
+</section>
 
+<section class="band mist">
+  <div class="wrap">
+    <div class="network-head">
+      <h2>One dependable link in the healthcare supply chain</h2>
+      <p class="lead">We aim to simplify the pharmaceutical supply chain and ensure the timely availability of essential healthcare products.</p>
+    </div>
+    <div class="network">
+      <div class="node">Pharmaceutical manufacturers</div>
+      <svg class="join" viewBox="0 0 100 312" preserveAspectRatio="none" aria-hidden="true"><path d="M0 156H100"/></svg>
+      <div class="node hub">Avenues Pharma</div>
+      <svg class="join" viewBox="0 0 100 312" preserveAspectRatio="none" aria-hidden="true"><path d="M0 156C60 156 40 46 100 46M0 156H100M0 156C60 156 40 266 100 266"/></svg>
+      <div class="stack">
+        <div class="node">Pharmacies</div>
+        <div class="node">Hospitals</div>
+        <div class="node">Healthcare providers</div>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="footer">
-    © 2026 AVENUES PHARMA DISTRIBUTORS PRIVATE LIMITED. All Rights Reserved.
+<section class="band" id="supply">
+  <div class="wrap">
+    <h2>What we supply</h2>
+    <div class="supply">
+      <article>
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#0a6fc7"/>
+          <g transform="rotate(-28 200 150)"><rect x="110" y="30" width="180" height="240" rx="22" fill="#fff"/>
+          <g fill="#20b8b0"><rect x="134" y="54" width="56" height="26" rx="13"/><rect x="134" y="96" width="56" height="26" rx="13"/><rect x="134" y="138" width="56" height="26" rx="13"/><rect x="134" y="180" width="56" height="26" rx="13"/><rect x="134" y="222" width="56" height="26" rx="13"/></g>
+          <g fill="#0a3f94"><rect x="210" y="54" width="56" height="26" rx="13"/><rect x="210" y="96" width="56" height="26" rx="13"/><rect x="210" y="138" width="56" height="26" rx="13"/><rect x="210" y="180" width="56" height="26" rx="13"/><rect x="210" y="222" width="56" height="26" rx="13" fill="#d9ebf8"/></g></g></svg>
+        <div><h3>Pharmaceutical products</h3><p>A wide range of medicines, distributed to pharmacies, hospitals and other healthcare providers.</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#bfeae7"/>
+          <g transform="rotate(62 200 150)"><rect x="196" y="-30" width="8" height="90" fill="#0a3f94"/><rect x="182" y="52" width="36" height="22" rx="5" fill="#0a3f94"/><rect x="164" y="74" width="72" height="150" rx="12" fill="#fff"/><path d="M164 138H236V212A12 12 0 0 1 224 224H176A12 12 0 0 1 164 212Z" fill="#20b8b0" transform="rotate(180 200 149)"/><g fill="#0a3f94"><rect x="212" y="96" width="24" height="5"/><rect x="220" y="118" width="16" height="5"/><rect x="212" y="140" width="24" height="5"/><rect x="220" y="162" width="16" height="5"/><rect x="212" y="184" width="24" height="5"/></g><rect x="150" y="224" width="100" height="14" rx="7" fill="#0a3f94"/><rect x="190" y="238" width="20" height="62" fill="#0a6fc7"/><rect x="166" y="300" width="68" height="14" rx="7" fill="#0a3f94"/></g></svg>
+        <div><h3>Surgical supplies</h3><p>Supplies for hospitals and care settings, moved through the same reliable distribution network.</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#0a3f94"/>
+          <g transform="rotate(25 200 150)"><rect x="162" y="22" width="76" height="40" rx="10" fill="#fff"/><path d="M172 70H228V88C228 96 262 96 262 122V250A24 24 0 0 1 238 274H162A24 24 0 0 1 138 250V122C138 96 172 96 172 88Z" fill="#20b8b0"/><rect x="138" y="138" width="124" height="86" fill="#fff"/><path d="M190 154h20v17h17v20h-17v17h-20v-17h-17v-20h17z" fill="#0a6fc7"/></g></svg>
+        <div><h3>Healthcare essentials</h3><p>Everyday healthcare products that providers and their customers need to have available on time.</p></div>
+      </article>
+    </div>
   </div>
+</section>
 
+<section class="band mist" id="strengths">
+  <div class="wrap split">
+    <div>
+      <h2>Our key strengths</h2>
+      <p class="lead">Technology-driven distribution and a customer-focused approach help us build strong relationships with our business partners.</p>
+    </div>
+    <ul class="ticks">
+      <li>Strong pharmaceutical distribution network</li>
+      <li>Wide range of healthcare and pharmaceutical products</li>
+      <li>Reliable supply chain and distribution operations</li>
+      <li>Customer-focused business approach</li>
+      <li>Technology-enabled operations</li>
+      <li>Strong association with Entero Healthcare Solutions Limited</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="wrap parent">
+    <div>
+      <h2>Part of Entero Healthcare Solutions Limited</h2>
+      <p class="lead">Avenues Pharma is a subsidiary of Entero Healthcare Solutions Limited, contributing to a more organised and accessible healthcare ecosystem.</p>
+      <a class="btn light" href="about.html">About the company</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Established</dt><dd>2019</dd></div>
+      <div><dt>Location</dt><dd>Bengaluru, Karnataka</dd></div>
+      <div><dt>Parent company</dt><dd>Entero Healthcare Solutions Limited</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cta">
+    <div>
+      <h2>Work with us</h2>
+      <p class="lead">Manufacturer, pharmacy, hospital or healthcare provider: tell us what you need and our team will get back to you.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="contact.html">Contact us</a>
+      <a class="btn ghost" href="tel:+917795807028">Call +91 77958 07028</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" aria-label="Avenues Pharma, home">
+          <img src="assets/logo.png" width="611" height="459" alt="">
+          <span><b>Avenues Pharma</b><small>Distributors Private Limited</small></span>
+        </a>
+        <p>A subsidiary of Entero Healthcare Solutions Limited.</p>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+      </ul>
+      <ul>
+        <li><a href="mailto:info@avenuespharma.com">info@avenuespharma.com</a></li>
+        <li><a href="tel:+917795807028">+91 77958 07028</a></li>
+        <li><a href="tel:+918317409729">+91 83174 09729</a></li>
+      </ul>
+    </div>
+    <p class="legal"><span>GST: 29AASCA0892K1ZZ</span> <span>CIN: U24239KA2019PTC122720</span><br>© 2026 Avenues Pharma Distributors Private Limited</p>
+  </div>
+</footer>
 </body>
 </html>
